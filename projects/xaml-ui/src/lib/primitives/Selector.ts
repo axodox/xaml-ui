@@ -164,6 +164,11 @@ export abstract class SelectorComponent extends FrameworkElementComponent {
 
   @Output() ItemClick = new EventEmitter<number>();
 
+  //Whether a click on a row raises ItemClick; ListView raises it only when its IsItemClickEnabled is set, as in WinUI
+  protected get isItemClickRaised() {
+    return true;
+  }
+
   protected onItemClick(event: Event, index: number, item: any) {
     if (!this.IsEnabled) return;
 
@@ -172,7 +177,7 @@ export abstract class SelectorComponent extends FrameworkElementComponent {
       event.stopPropagation();
     }
 
-    this.ItemClick.emit(index);
+    if (this.isItemClickRaised) this.ItemClick.emit(index);
   }
 
   //Keyboard: the list is one tab stop, on the focused row (else the selected one, else the first); the arrow keys,

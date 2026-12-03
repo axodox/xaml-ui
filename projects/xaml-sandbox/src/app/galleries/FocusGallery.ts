@@ -68,7 +68,7 @@ import {
 
       <TextBlock Text="Lists: one tab stop, arrows move the focus and the selection, Enter or Space clicks" FontWeight="SemiBold" />
       <Grid ColumnDefinitions="240px 240px" ColumnSpacing="12px">
-        <ListView MaxHeight="200px" [ItemSource]="Units" [(SelectedIndex)]="SelectedUnit" (ItemClick)="Log('ListView: clicked ' + Units[$event])" />
+        <ListView MaxHeight="200px" [ItemSource]="Units" [(SelectedIndex)]="SelectedUnit" [IsItemClickEnabled]="true" (ItemClick)="Log('ListView: clicked ' + Units[$event])" />
         <ListBox [ItemSource]="Units" (ItemClick)="Log('ListBox: clicked ' + Units[$event])" />
       </Grid>
 

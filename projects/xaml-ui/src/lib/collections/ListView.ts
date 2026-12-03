@@ -53,4 +53,14 @@ export class ListViewComponent extends SelectorComponent {
    * go at once: for a list that changes while it is not shown (a ComboBox's), whose queued fades would keep old rows.
    */
   @Input() IsItemTransitionEnabled = true;
+
+  /**
+   * Whether a click on a row (or Enter or Space on it) raises ItemClick. Off by default, as in WinUI and in xaml-ui's
+   * master (ListViewBase, 2026-11-17), so a template written for either works on both.
+   */
+  @Input() IsItemClickEnabled = false;
+
+  protected override get isItemClickRaised() {
+    return this.IsItemClickEnabled;
+  }
 }
