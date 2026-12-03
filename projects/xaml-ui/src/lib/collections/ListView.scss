@@ -9,6 +9,12 @@
   grid-template-columns: minmax(0, 1fr);
 
   & .item {
+    outline: none;
+
+    &:focus-visible {
+      @include focus-visual(0px);
+    }
+
     display: grid;
     margin: 2px 4px;
     border-radius: 4px;

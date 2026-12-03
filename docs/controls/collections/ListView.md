@@ -12,7 +12,8 @@ None beyond [ListViewBase](ListViewBase.md). ListView adds a ScrollViewer and St
 
 - From [ListViewBase](ListViewBase.md): `SelectionMode`, `IsItemClickEnabled`, output `ItemClick`
 - From [Selector](../primitives/Selector.md): `ItemSource`, `SelectedIndex`, `SelectedValue`, `SelectedItem`, `DisplayMemberPath`, `SelectedValuePath`, `IsEnabled`, `HorizontalContentAlignment`, `VerticalContentAlignment`, `ItemTemplate`
-- Outputs: `SelectedIndexChange`, `SelectedValueChange`, `SelectedItemChange`
+- Outputs: `SelectedIndexChange`, `SelectedValueChange`, `SelectedItemChange`, `ItemClick`
+- Methods: `FocusItem(index)`, `GetElement(index)`
 - From [FrameworkElement](../FrameworkElement.md): `Width`, `Height`, `MaxHeight`, `Margin`, `Padding`, etc.
 
 ## Features
@@ -21,6 +22,8 @@ None beyond [ListViewBase](ListViewBase.md). ListView adds a ScrollViewer and St
 - Items animate in/out (500ms fade/slide)
 - Selected item gets `.selected` CSS class with accent highlight
 - Click on item selects it, unless `SelectionMode` is `'None'`
+- Click on item selects it and raises `ItemClick`
+- Keyboard: the list is one tab stop (`listbox` role, rows have the `option` role and `aria-selected`); arrow keys, Home and End move the focus and the selection, Enter/Space click the row. See [Selector](../primitives/Selector.md#keyboard-and-accessibility). `FocusItem(index)` moves the focus to a row from code.
 
 ## Examples
 
