@@ -2,8 +2,10 @@
 
 :host {
   display: table-row;
+  outline: none;
 
-  &:hover:not(.disabled)>* {
+  &:hover:not(.disabled)>*,
+  &:focus-visible:not(.disabled)>* {
     background-color: var(--SubtleFillColorSecondary);
   }
 
@@ -14,9 +16,9 @@
 
 .icon {
   display: table-cell;
-  padding-left: 6px;
-  padding-top: 3px;
-  padding-bottom: 3px;
+  padding-left: 10px;
+  padding-top: 6px;
+  padding-bottom: 6px;
 
   border-radius: var(--ControlCornerRadius) 0 0 var(--ControlCornerRadius);
   font-family: var(--SymbolFontFamily);
@@ -33,17 +35,45 @@
 
 .text {
   display: table-cell;
-  padding-top: 3px;
-  padding-bottom: 3px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  padding-right: 10px;
   white-space: nowrap;
+}
+
+.accelerator {
+  display: table-cell;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  text-align: right;
+  white-space: nowrap;
+  vertical-align: middle;
+  color: var(--TextFillColorSecondary);
+
+  &:not(:empty) {
+    padding-left: 24px;
+  }
+
+  & > .note {
+    font-style: italic;
+    color: var(--TextFillColorTertiary);
+  }
+
+  & > .note + * {
+    margin-left: 8px;
+  }
+
+  :host(.disabled) & > * {
+    color: var(--TextFillColorDisabled);
+  }
 }
 
 .submenu-indicator {
   display: table-cell;
   padding-right: 6px;
-  padding-top: 3px;
-  padding-bottom: 3px;
-  
+  padding-top: 6px;
+  padding-bottom: 6px;
+
   border-radius: 0 var(--ControlCornerRadius) var(--ControlCornerRadius) 0;
 
   &:not(:empty) {
